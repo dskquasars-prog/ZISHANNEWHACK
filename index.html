@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>ZISHAN HACK</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: radial-gradient(circle, #001f4d, #000814);
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .page-view {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        /* চকচকে কালারফুল অ্যানিমেটেড হেডিং */
+        h1.dynamic-glow {
+            font-size: 2.8rem;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            font-weight: bold;
+            background: linear-gradient(to right, #00d2ff, #00ff66, #ff3333, #ffff00, #00d2ff);
+            background-size: 400% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbowGlow 4s linear infinite;
+            filter: drop-shadow(0 0 10px rgba(0, 210, 255, 0.6));
+        }
+
+        @keyframes rainbowGlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 400% 50%; }
+        }
+
+        /* ১. পাসওয়ার্ড স্ক্রিন */
+        #loginScreen {
+            background: radial-gradient(circle, #001f4d, #000511);
+            z-index: 10;
+        }
+
+        #loginScreen input {
+            width: 85%;
+            max-width: 350px;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border: 2px solid #0052cc;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(0, 82, 204, 0.4);
+            outline: none;
+        }
+
+        .btn-style {
+            background: linear-gradient(45deg, #0052cc, #00d2ff);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 0 20px #0052cc;
+            transition: 0.3s;
+            width: 85%;
+            max-width: 350px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-style:hover {
+            box-shadow: 0 0 25px #00d2ff;
+        }
+
+        /* ২. হোম পেজ মেনু */
+        #homeScreen {
+            justify-content: flex-start;
+            padding-top: 40px;
+            overflow-y: auto;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            width: 100%;
+            max-width: 400px;
+            margin-top: 10px;
+            margin-bottom: 25px;
+        }
+
+        .game-box {
+            background: linear-gradient(135deg, rgba(0, 82, 204, 0.2), rgba(0, 26, 77, 0.6));
+            border: 2px solid #0052cc;
+            border-radius: 20px;
+            padding: 25px 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 82, 204, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .game-box:hover {
+            transform: scale(1.05);
+            border-color: #00d2ff;
+            box-shadow: 0 0 25px #00d2ff;
+        }
+
+        .game-logo {
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 2px solid #0052cc;
+            margin-bottom: 12px;
+        }
+
+        .game-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #a0c4ff;
+        }
+
+        /* টেলিগ্রাম বাটন স্টাইল */
+        .telegram-btn {
+            background: linear-gradient(45deg, #0088cc, #00a2ff);
+            border: 2px solid #00d2ff;
+            box-shadow: 0 0 15px rgba(0, 162, 255, 0.6);
+            animation: pulseGlow 2s infinite alternative;
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 12px rgba(0, 162, 255, 0.5); }
+            100% { box-shadow: 0 0 25px rgba(0, 210, 255, 0.9); }
+        }
+
+        /* ৩. প্রেডিকশন টুল স্ক্রিন */
+        #toolScreen {
+            justify-content: space-between;
+            padding: 40px 20px;
+        }
+
+        .game-name-box {
+            border: 2px solid #00d2ff;
+            padding: 10px 40px;
+            border-radius: 8px;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-top: 10px;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .center-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            gap: 20px;
+        }
+
+        .info-box {
+            width: 85%;
+            max-width: 350px;
+            border: 2px solid #00d2ff;
+            border-radius: 12px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.4);
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #timer {
+            font-size: 4.5rem;
+            font-weight: bold;
+            color: #00d2ff;
+            text-shadow: 0 0 20px #00d2ff;
+        }
+
+        .big-green {
+            color: #00ff66 !important;
+            text-shadow: 0 0 25px #00ff66, 0 0 45px #00ff66;
+            font-weight: bold;
+            font-size: 3rem;
+        }
+
+        .small-red {
+            color: #ff3333 !important;
+            text-shadow: 0 0 25px #ff3333, 0 0 45px #ff3333;
+            font-weight: bold;
+            font-size: 3rem;
+        }
+
+        .bottom-buttons {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .reg-btn {
+            width: 85%;
+            max-width: 350px;
+        }
+
+        .back-btn {
+            background: linear-gradient(45deg, #440000, #ff2222);
+            border: 2px solid #ff3333;
+            box-shadow: 0 0 15px #ff3333;
+            width: 85%;
+            max-width: 350px;
+        }
+
+        .extra-row {
+            display: flex;
+            gap: 12px;
+            width: 85%;
+            max-width: 350px;
+        }
+
+        .extra-btn {
+            flex: 1;
+            padding: 12px 10px;
+            font-size: 1rem;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        /* কালারফুল ও গ্লোয়িং হোমপেজ অ্যাকশন বাটন */
+        .home-action-btn {
+            background: linear-gradient(45deg, #ff007f, #7f00ff);
+            color: white;
+            border: 2px solid #ff00ff;
+            box-shadow: 0 0 15px rgba(255, 0, 255, 0.7);
+            text-shadow: 0 0 5px #fff;
+        }
+
+        .home-action-btn:hover {
+            box-shadow: 0 0 25px #ff00ff;
+        }
+
+        /* ৪. লাইভ গেম ভিউ স্ক্রিন এবং ইন-গেম হোম বাটন */
+        #gameViewScreen {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 20;
+            background: #000;
+            flex-direction: column;
+        }
+
+        #gameFrame {
+            width: 100%;
+            flex: 1;
+            border: none;
+        }
+
+        .game-bottom-bar {
+            width: 100%;
+            background: #111;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-top: 2px solid #ff00ff;
+            box-shadow: 0 -5px 15px rgba(255, 0, 255, 0.3);
+        }
+
+        .in-game-home-btn {
+            width: 85%;
+            max-width: 350px;
+            padding: 14px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 2px solid #ff00ff;
+            background: linear-gradient(45deg, #ff007f, #7f00ff);
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(255, 0, 255, 0.8);
+            text-shadow: 0 0 5px #fff;
+            text-align: center;
+            animation: pulseGlow 1.5s infinite alternate;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loginScreen" class="page-view">
+        <h1 class="dynamic-glow">ZISHAN HACK</h1>
+        <p style="color: #a0c4ff; font-size: 1.2rem; letter-spacing: 1px;">ENTER ACCESS PASSWORD</p>
+        <input type="password" id="passInput" placeholder="••••••••">
+        <button class="btn-style" onclick="checkPassword()">LOGIN</button>
+    </div>
+
+    <div id="homeScreen" class="page-view" style="display: none;">
+        <h1 class="dynamic-glow">ZISHAN HACK</h1>
+        
+        <div class="game-grid">
+            <div class="game-box" onclick="openTool('HAZY GAME', 'https://www.hgnice.one/#/register?invitationCode=325661807595', 'https://www.hgnice.one/', '#ff3333', '#ff3333', 'linear-gradient(45deg, #550000, #cc1111)', '2px solid #ff3333')">
+                <img src="" data-src="https://ibb.co/NgbdRMr8" alt="HAZY" class="game-logo">
+                <div class="game-title">HAZY GAME</div>
+            </div>
+
+            <div class="game-box" onclick="openTool('DK WIN', 'https://dkwin9.com/#/register?invitationCode=457641119074', 'https://dkwin9.com/', '#ffff00', '#ffff00', 'linear-gradient(45deg, #665500, #cca300)', '2px solid #ffff00')">
+                <img src="" data-src="https://ibb.co/M52b0vsz" alt="DK WIN" class="game-logo">
+                <div class="game-title">DK WIN</div>
+            </div>
+
+            <div class="game-box" onclick="openTool('AMAR CLUB', 'https://amarclub17.com/#/register?invitationCode=23463942193', 'https://amarclub17.com/', '#00ff66', '#00ff66', 'linear-gradient(45deg, #004411, #00aa33)', '2px solid #00ff66')">
+                <img src="" data-src="https://ibb.co/fz0Xzhrx" alt="AMAR CLUB" class="game-logo">
+                <div class="game-title">AMAR CLUB</div>
+            </div>
+
+            <div class="game-box" onclick="openTool('DESH CLUB', 'https://deshclub2.com/#/register?invitationCode=65241158612', 'https://deshclub2.com/', '#ff3333', '#ff3333', 'linear-gradient(45deg, #550000, #cc1111)', '2px solid #ff3333')">
+                <img src="" data-src="https://ibb.co/4wFMq42h" alt="DESH CLUB" class="game-logo">
+                <div class="game-title">DESH CLUB</div>
+            </div>
+        </div>
+
+        <a href="https://t.me/ZISHAN_OFFICIAL_HACK_CHENEL" target="_blank" class="btn-style telegram-btn">JOIN TELEGRAM CHANNEL</a>
+    </div>
+
+    <div id="toolScreen" class="page-view" style="display: none;">
+        <div class="game-name-box" id="targetGame">GAME NAME</div>
+        
+        <div class="center-panel">
+            <div class="info-box">
+                <div id="timer">00:30</div>
+            </div>
+            
+            <div class="info-box">
+                <div id="predictionText" class="big-green">BIG (GREEN)</div>
+            </div>
+        </div>
+        
+        <div class="bottom-buttons">
+            <a href="#" id="regLink" target="_blank" class="btn-style reg-btn">REGISTRATION LINK</a>
+            <button class="btn-style back-btn" onclick="goBackToHome()">BACK TO HOME</button>
+            
+            <div class="extra-row">
+                <button id="gameLinkBtn" class="extra-btn" onclick="launchGameInline()">GAME</button>
+                <button class="extra-btn home-action-btn" onclick="goBackToHome()">HOME PAGE</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="gameViewScreen">
+        <iframe id="gameFrame" src=""></iframe>
+        <div class="game-bottom-bar">
+            <button class="in-game-home-btn" onclick="exitGameToTool()">HOME PAGE</button>
+        </div>
+    </div>
+
+<script>
+    let currentTargetGameUrl = ""; // গেমের URL ধরে রাখার ভেরিয়েবল
+
+    // ImgBB ডিরেক্ট ইমেজ কনভার্টার লজিক
+    document.querySelectorAll('.game-logo').forEach(img => {
+        let pageUrl = img.getAttribute('data-src');
+        let id = pageUrl.split('/').pop();
+        if(id) {
+            img.src = "https://i.ibb.co/" + id + "/image.png";
+        }
+        img.onerror = function() {
+            this.src = "https://images2.imgbox.com/ca/e6/7z1y8e6R_o.png";
+        };
+    });
+
+    // পাসওয়ার্ড ভেরিফিকেশন
+    function checkPassword() {
+        const pass = document.getElementById('passInput').value;
+        if(pass === "ZISHAN556667") {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('homeScreen').style.display = 'flex';
+        } else {
+            alert("ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন।");
+        }
+    }
+
+    // টুল স্ক্রিন ওপেন করার লজিক
+    function openTool(gameName, regUrl, gamePlayUrl, textColor, borderColor, gameBtnBg, gameBtnBorder) {
+        const gameDisplay = document.getElementById('targetGame');
+        gameDisplay.innerText = gameName;
+        
+        // হেডার বক্স কালার
+        gameDisplay.style.color = textColor;
+        gameDisplay.style.borderColor = borderColor;
+        gameDisplay.style.textShadow = "0 0 15px " + textColor;
+        gameDisplay.style.boxShadow = "0 0 15px " + borderColor;
+        
+        // লিংক এবং ইউআরএল সেটআপ
+        document.getElementById('regLink').href = regUrl;
+        currentTargetGameUrl = gamePlayUrl; // কারেন্ট গেম ইউআরএল স্টোর করা হলো
+        
+        // "GAME" বাটন কনফিগারেশন
+        const gameBtn = document.getElementById('gameLinkBtn');
+        gameBtn.style.background = gameBtnBg;
+        gameBtn.style.border = gameBtnBorder;
+        gameBtn.style.color = "#ffffff";
+        gameBtn.style.boxShadow = "0 0 12px " + borderColor;
+        
+        document.getElementById('homeScreen').style.display = 'none';
+        document.getElementById('toolScreen').style.display = 'flex';
+        
+        updateHack();
+    }
+
+    function goBackToHome() {
+        document.getElementById('toolScreen').style.display = 'none';
+        document.getElementById('homeScreen').style.display = 'flex';
+    }
+
+    // গেম বাটনে ক্লিক করলে ইন-অ্যাপ স্ক্রিনে গেম ওপেন করার ফাংশন
+    function launchGameInline() {
+        if(currentTargetGameUrl) {
+            document.getElementById('gameFrame').src = currentTargetGameUrl;
+            document.getElementById('toolScreen').style.display = 'none';
+            document.getElementById('gameViewScreen').style.display = 'flex';
+        }
+    }
+
+    // গেম স্ক্রিন থেকে সরাসরি আবার প্রিডিকশন টুলে ব্যাক করার ফাংশন
+    function exitGameToTool() {
+        document.getElementById('gameViewScreen').style.display = 'none';
+        document.getElementById('gameFrame').src = ""; // ফ্রেম রিফ্রেশ করা হলো যাতে ব্যাকগ্রাউন্ডে লোড না নেয়
+        document.getElementById('toolScreen').style.display = 'flex';
+    }
+
+    // ৩০ সেকেন্ড কাউন্টডাউন ও প্রিডিকশন ট্র্যাকিং
+    const timerElement = document.getElementById('timer');
+    const predictionText = document.getElementById('predictionText');
+
+    const predictions = [
+        { text: "BIG (GREEN)", class: "big-green" },
+        { text: "SMALL (RED)", class: "small-red" }
+    ];
+
+    function updateHack() {
+        const now = new Date();
+        const currentSeconds = now.getSeconds();
+        
+        let remainingSeconds = 30 - (currentSeconds % 30);
+        
+        if (remainingSeconds === 30 && (currentSeconds === 0 || currentSeconds === 30)) {
+            remainingSeconds = 30;
+        }
+        
+        const displaySeconds = remainingSeconds < 10 ? '0' + remainingSeconds : remainingSeconds;
+        timerElement.innerText = "00:" + displaySeconds;
+
+        const currentPeriod = Math.floor((now.getMinutes() * 60 + currentSeconds) / 30);
+        const predictionIndex = currentPeriod % predictions.length;
+
+        predictionText.innerText = predictions[predictionIndex].text;
+        predictionText.className = predictions[predictionIndex].class;
+    }
+
+    setInterval(updateHack, 1000);
+</script>
+
+</body>
+</html>
